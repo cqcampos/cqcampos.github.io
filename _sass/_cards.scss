@@ -306,6 +306,64 @@ html[data-theme='dark'] .publications-compact {
     --paper-media-color: #bbb;
 }
 
+// Title index on the research page.
+.publications-index {
+    --paper-link-color: #9c252d;
+    --paper-media-color: #595b60;
+}
+html[data-theme='dark'] .publications-index {
+    --paper-link-color: #ffabaa;
+    --paper-media-color: #b7b6ba;
+}
+.publications-index .pubyear {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: .3rem;
+}
+.publications-index.publications-compact ol.bibliography > li { padding: 0; border-top: 1px solid var(--global-divider-color); }
+.publications-index .paper-content {
+  position: relative;
+  padding: .5rem 0;
+}
+.publications-index .paper-title {
+  font-size: 1.01rem;
+  margin-bottom: .12rem;
+}
+.publications-index .paper-content:has(.title-disclosure) .paper-title {
+  padding-inline-end: 4.4rem;
+}
+.publications-index .paper-title a { color: var(--paper-link-color); }
+.publications-index .paper-title a:is(:hover, :focus-visible) { text-decoration: underline; }
+.publications-index .paper-author { font-size: .9rem; line-height: 1.4; }
+.publications-index .paper-author a { color: inherit; text-decoration: underline; text-decoration-color: var(--global-divider-color); }
+.publications-index .paper-author a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.publications-index .paper-periodical { font-size: .82rem; line-height: 1.35; }
+.title-disclosure > summary {
+  position: absolute;
+  inset-block-start: .27rem;
+  inset-inline-end: 0;
+  padding: .25rem 0 .25rem .25rem;
+  color: var(--paper-media-color);
+  font-size: .875rem;
+  cursor: pointer;
+}
+.title-disclosure > summary:is(:hover, :focus-visible) { color: var(--paper-link-color); }
+.title-disclosure .paper-abstract {
+  display: block;
+  margin: .55rem 0 .35rem;
+}
+.media-disclosure { color: var(--paper-media-color); }
+.media-disclosure > summary {
+  cursor: pointer;
+  font-size: .875rem;
+  line-height: 1.5;
+  padding: .1rem 0;
+}
+.media-disclosure[open] { flex-basis: 100%; }
+.media-list { display: flex; flex-wrap: wrap; column-gap: .85rem; }
+.publications-index .media-list .btn { font-size: .85rem; color: var(--paper-media-color); }
+
+
 /* --- TEACHING CARDS --- */
 .teaching-university {
     margin-top: 2rem;

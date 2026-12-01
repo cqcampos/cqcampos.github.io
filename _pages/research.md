@@ -3,6 +3,7 @@ layout: research
 permalink: /research/
 title: Research
 nav: true
-# Set to false to restore the illustrated layout (baseline c5bdf5f).
+# Previous compact list: title_index false. Illustrated cards: both options false.
 compact_papers: true
+title_index: true
 ---
