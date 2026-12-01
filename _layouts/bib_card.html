@@ -1,7 +1,7 @@
 ---
 ---
 
-<div class="paper-card">
+<div class="{% if page.compact_papers %}paper-entry{% else %}paper-card{% endif %}">
   <div class="paper-content">
     <div class="paper-title">{{entry.title}}</div>
     
@@ -82,7 +82,7 @@
 
     <div class="paper-links">
       {% if entry.abstract %}
-        <a class="btn btn-sm z-depth-0 abstract-toggle" role="button">Abstract</a>
+        <button type="button" class="btn btn-sm z-depth-0 abstract-toggle" aria-expanded="false">Abstract</button>
       {% endif %}
       {% if entry.arxiv %}
         <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
@@ -191,15 +191,17 @@
     </div>
   </div>
 
-  {% if entry.image %}
-    <div class="paper-image-col">
-      {% if entry.image contains '://' %}
-        <img src="{{ entry.image }}" class="paper-image" alt="{{ entry.title }}">
-      {% else %}
-        <img src="{{ entry.image | prepend: '/assets/img/' | relative_url }}" class="paper-image" alt="{{ entry.title }}">
-      {% endif %}
-    </div>
-  {% else %}
-    <div class="paper-image-col no-image"></div>
-  {% endif %}
+  {% unless page.compact_papers %}
+    {% if entry.image %}
+      <div class="paper-image-col">
+        {% if entry.image contains '://' %}
+          <img src="{{ entry.image }}" class="paper-image" alt="{{ entry.title }}">
+        {% else %}
+          <img src="{{ entry.image | prepend: '/assets/img/' | relative_url }}" class="paper-image" alt="{{ entry.title }}">
+        {% endif %}
+      </div>
+    {% else %}
+      <div class="paper-image-col no-image"></div>
+    {% endif %}
+  {% endunless %}
 </div>

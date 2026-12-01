@@ -32,12 +32,12 @@ html[data-theme='dark'] .paper-image {
     background: #232324;
     box-shadow: 0 2px 8px rgba(0,0,0,0.18);
 }
-html[data-theme='dark'] .paper-links a.btn {
+html[data-theme='dark'] .paper-card .paper-links .btn {
     background: #232324 !important;
     color: var(--global-theme-color) !important;
     border-color: var(--global-theme-color);
 }
-html[data-theme='dark'] .paper-links a.btn:hover, html[data-theme='dark'] .paper-links a.btn:focus {
+html[data-theme='dark'] .paper-card .paper-links .btn:hover, html[data-theme='dark'] .paper-card .paper-links .btn:focus {
     background: var(--global-theme-color) !important;
     color: #fff !important;
 }
@@ -138,7 +138,7 @@ html[data-theme='dark'] .paper-card:hover {
     display: block;
 }
 
-.paper-links a.btn {
+.paper-card .paper-links .btn {
     font-size: 0.75rem;
     padding: 0.2rem 0.6rem;
     margin-right: 0.3rem;
@@ -150,7 +150,7 @@ html[data-theme='dark'] .paper-card:hover {
     background: #fff !important;
     transition: background 0.2s, color 0.2s;
 }
-.paper-links a.btn:hover, .paper-links a.btn:focus {
+.paper-card .paper-links .btn:hover, .paper-card .paper-links .btn:focus {
     background: var(--global-theme-color) !important;
     color: #fff !important;
     text-decoration: none;
@@ -172,13 +172,13 @@ html[data-theme='dark'] .paper-card:hover {
     text-transform: uppercase;
 }
 
-.paper-links a.coverage-link {
+.paper-card .paper-links a.coverage-link {
     border-color: #8a8f98;
     color: #5f6670 !important;
     background: #f7f8fa !important;
 }
 
-.paper-links a.coverage-link:hover, .paper-links a.coverage-link:focus {
+.paper-card .paper-links a.coverage-link:hover, .paper-card .paper-links a.coverage-link:focus {
     background: #5f6670 !important;
     color: #fff !important;
     border-color: #5f6670;
@@ -216,6 +216,94 @@ html[data-theme='dark'] .paper-card:hover {
     display: flex;
     flex-direction: column;
     justify-content: center;
+}
+
+// Text-only research list. The illustrated view uses the original card styles.
+.publications-compact {
+    --paper-link-color: var(--global-theme-color);
+    --paper-media-color: #5f6670;
+
+    ol.bibliography {
+        margin-bottom: 2rem;
+
+        > li {
+            margin: 0;
+            padding: 0.8rem 0;
+        }
+
+        > li + li {
+            border-top: 1px solid var(--global-divider-color);
+        }
+    }
+
+    .paper-content {
+        display: block;
+        padding: 0;
+    }
+
+    .paper-title {
+        line-height: 1.3;
+        margin-bottom: 0.2rem;
+    }
+
+    .paper-author, .paper-periodical {
+        margin-bottom: 0;
+    }
+
+    .paper-author a {
+        color: var(--paper-link-color);
+    }
+
+    .paper-links, .paper-coverage-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 0.85rem;
+    }
+
+    .paper-links:has(.btn) {
+        margin-top: 0.25rem;
+    }
+
+    .paper-links .btn {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        color: var(--paper-link-color);
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.5;
+        margin: 0;
+        padding: 0.1rem 0;
+        text-transform: none;
+
+        &:hover, &:focus {
+            text-decoration: underline;
+            text-underline-offset: 0.16em;
+        }
+    }
+
+    .paper-coverage-links {
+        flex-basis: 100%;
+        column-gap: 0.7rem;
+        margin-top: 0.1rem;
+
+        .btn, .paper-link-label {
+            color: var(--paper-media-color);
+            font-size: 0.8125rem;
+        }
+
+        .paper-link-label {
+            margin: 0;
+            text-transform: none;
+        }
+    }
+}
+
+html[data-theme='dark'] .publications-compact {
+    --paper-link-color: #ff9292;
+    --paper-media-color: #bbb;
 }
 
 /* --- TEACHING CARDS --- */
