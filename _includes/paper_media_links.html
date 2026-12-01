@@ -1,0 +1,7 @@
+{% for outlet in site.data.paper_media %}
+  {% assign field = outlet[0] %}
+  {% assign url = entry[field] %}
+  {% if url and url != empty %}
+    <a href="{{ url | escape }}" class="coverage-link{% unless index_layout %} btn btn-sm z-depth-0{% endunless %}">{{ outlet[1] | escape }}</a>
+  {% endif %}
+{% endfor %}

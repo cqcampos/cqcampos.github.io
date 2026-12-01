@@ -88,11 +88,19 @@
     {% endcapture %}
     {% capture resources %}{% include paper_resource_links.html %}{% endcapture %}
     {% assign resources = resources | strip %}
+    {% capture media_links %}{% include paper_media_links.html %}{% endcapture %}
+    {% assign media_links = media_links | strip %}
     {% if index_layout %}
-      {% if entry.abstract or resources != empty %}
+      {% if entry.abstract or media_links != empty or resources != empty %}
         <details class="title-disclosure">
           <summary aria-label="Details for {{ entry.title | strip_html | escape }}">Details</summary>
           {{ abstract_markup }}
+          {% if media_links != empty %}
+            <div class="coverage-block">
+              <strong class="coverage-heading">In the Media</strong>
+              <div class="media-list">{{ media_links }}</div>
+            </div>
+          {% endif %}
           {% if resources != empty %}<div class="paper-links">{{ resources }}</div>{% endif %}
         </details>
       {% endif %}
@@ -103,6 +111,12 @@
           <button type="button" class="btn btn-sm z-depth-0 abstract-toggle" aria-expanded="false">Abstract</button>
         {% endif %}
         {{ resources }}
+        {% if media_links != empty %}
+          <div class="paper-coverage-links">
+            <span class="paper-link-label">In the Media</span>
+            {{ media_links }}
+          </div>
+        {% endif %}
       </div>
     {% endif %}
   </div>

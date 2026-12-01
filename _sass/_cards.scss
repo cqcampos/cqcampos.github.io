@@ -352,16 +352,31 @@ html[data-theme='dark'] .publications-index {
   display: block;
   margin: .55rem 0 .35rem;
 }
-.media-disclosure { color: var(--paper-media-color); }
-.media-disclosure > summary {
-  cursor: pointer;
+.publications-index .coverage-block {
+  border-inline-start: 2px solid var(--global-divider-color);
+  margin: .65rem 0;
+  padding-inline-start: .75rem;
+}
+.publications-index .coverage-heading {
+  color: var(--paper-media-color);
   font-size: .875rem;
+  font-weight: 600;
+}
+.publications-index .media-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .85rem;
+  padding: .2rem 0;
+}
+.publications-index .coverage-link {
+  color: var(--paper-link-color);
+  font-size: .875rem;
+  font-weight: 500;
   line-height: 1.5;
   padding: .1rem 0;
 }
-.media-disclosure[open] { flex-basis: 100%; }
-.media-list { display: flex; flex-wrap: wrap; column-gap: .85rem; }
-.publications-index .media-list .btn { font-size: .85rem; color: var(--paper-media-color); }
+.publications-index .coverage-link:is(:hover, :focus-visible) { text-decoration: underline; }
 
 
 /* --- TEACHING CARDS --- */

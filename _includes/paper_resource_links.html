@@ -48,28 +48,3 @@
 {% if entry.website %}
   <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
 {% endif %}
-
-{% assign media_count = 0 %}
-{% capture media_links %}
-  {% for outlet in site.data.paper_media %}
-    {% assign field = outlet[0] %}
-    {% assign url = entry[field] %}
-    {% if url and url != empty %}
-      {% assign media_count = media_count | plus: 1 %}
-      <a href="{{ url | escape }}" class="btn btn-sm z-depth-0 coverage-link" role="button">{{ outlet[1] }}</a>
-    {% endif %}
-  {% endfor %}
-{% endcapture %}
-{% if media_count > 0 %}
-  {% if index_layout %}
-    <details class="media-disclosure">
-      <summary>Media ({{ media_count }})</summary>
-      <div class="media-list">{{ media_links }}</div>
-    </details>
-  {% else %}
-    <div class="paper-coverage-links">
-      <span class="paper-link-label">In the Media</span>
-      {{ media_links }}
-    </div>
-  {% endif %}
-{% endif %}
