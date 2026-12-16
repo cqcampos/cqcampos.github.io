@@ -133,6 +133,9 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  # Keep the theme's sample blog out of the site, sitemap, and feed.
+  - _posts
+  - blog
 keep_files:
   - CNAME
   - .nojekyll
